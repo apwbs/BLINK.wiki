@@ -1,5 +1,5 @@
 - [Set the environment](#set-the-environment)
-- [Initialize the MARTSIA-Demo application](#initialize-the-martsia-demo-application)
+- [Initialize the BLINK application](#initialize-the-blink-demo-application)
 - [Document ciphering](#document-ciphering)
 - [Access to data](#access-to-data)
 
