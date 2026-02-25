@@ -23,9 +23,9 @@ Then, run
 edo@ubuntu-home:~$ sudo chmod 666 /var/run/docker.sock
 ```
 
-### Download and run the MARTSIA container
+### Download and run the BLINK container
 
-Download the Docker Image for the Ethereum implementation of MARTSIA stored 
+Since BLINK is based upon MARTSIA, download the Docker Image for the Ethereum implementation of MARTSIA stored 
 at the [Docker Hub](https://hub.docker.com/repository/docker/apwbs/martsia/general) with the command 
 ```terminal
 edo@ubuntu-home:~$ docker pull apwbs/martsia:martsia_ethereum
