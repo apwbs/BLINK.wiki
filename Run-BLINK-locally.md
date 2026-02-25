@@ -164,6 +164,7 @@ You can find the following set of default roles in `BLINK/json_files/roles.json`
     "CUSTOMER2": ["CUSTOMER2@AUTH1"],
     "CUSTOMER3": ["CUSTOMER3@AUTH3"]
 }
+
 ```
 If you defined in the `.env` file different actors or you want to change these attributes, feel free to edit this file.
 
@@ -227,31 +228,28 @@ Alternatively, you can start all Authorities within a single console:
 
 This method keeps all Authority processes within a single console instead of opening multiple terminal instances. Also in this case, you should leave the console in IDLE.
 
-## Document ciphering
-The text documents or binary files to be encrypted must be saved into a folder (from now on, `$PATH_TO_INPUTFILES_FOLDER`). In this example, we use the `MARTSIA-Demo/input_files` folder, where four example items are preloaded (`export_document_slice1.pdf`, `export_document_slice2.pdf`, `export_document_slice3.pdf` and `export_document_slice4.pdf`).
+## Document encryption
+The text documents or binary files to be encrypted must be saved into a folder (from now on, `$PATH_TO_INPUTFILES_FOLDER`). In this example, we use the `BLINK/input_files` folder, where four example items are preloaded (`/cgi/2_Modulo_richiesta_attivazione_garanzia_(enforcement).pdf`, `/customer/1_Modello_di_richiesta_adesione.docx`, `/customer/second_step/4_dichiarazione_iscrizione_CCAA.pdf`, `/enforcement/bank1/1_Modello_di_richiesta_adesione.docx`, `/enforcement/cgi1/3_Modulo_autocertificazione_per_antimafia.pdf`, `/enforcement/cgi2/7a_Modulo_richiesta_attivazione_garanzia_(enforcement).pdf` and `/enforcement/cgi3/8_Proposta_transattiva.pdf`).
 
-A set of default policies to access the items is saved in the `MARTSIA-Demo/json_files/policies.json` file:
+A set of default policies to access the items is saved in the `BLINK/json_files/policies.json` file:
 ```json
 {
-    "export_document_slice1.pdf": "(CUSTOMS@AUTH1 or ((SUPPLIER@AUTH3 and INTERNATIONAL@AUTH2) or MANUFACTURER@AUTH1 or (CARRIER@AUTH2 and INTERNATIONAL@AUTH3)))",
-    "export_document_slice2.pdf": "(CUSTOMS@AUTH1 or (SUPPLIER@AUTH4 and INTERNATIONAL@AUTH2))",
-    "export_document_slice3.pdf": "((SUPPLIER@2+ and INTERNATIONAL@AUTH2) or MANUFACTURER@AUTH1)",
-    "export_document_slice4.pdf": "(CUSTOMS@AUTH1 or ((SUPPLIER@AUTH3 and INTERNATIONAL@AUTH2) or MANUFACTURER@AUTH1))"
+    "2_Modulo richiesta attivazione garanzia (enforcement).pdf": "(BANK@AUTH4 or CGI@AUTH2)"
 }
 
 ```
 You can write your own policies, but they must be in a `.json` format, structured like the lines above (one policy per filename, which we assume to be unique). More details about the syntax can be found in [this paper](https://arxiv.org/abs/2303.17977). We shall refer to the policy file as `$POLICIES_FILE`.
 
 
-To retrieve the necessary public parameters for the encryption phase and to encrypt the files, run the following command from a Docker instance within `MARTSIA-Demo/sh_files`
+To retrieve the necessary public parameters for the encryption phase and to encrypt the files, run the following command from a Docker instance within `BLINK/sh_files`
 ```terminal
-edo@docker-container:/MARTSIA-Demo/sh_files#:~$ sh cipher.sh --sender_name $SENDER_NAME --input $PATH_TO_INPUTFILES_FOLDER --policies $POLICIES_FILE
+edo@docker-container:/BLINK/sh_files#:~$ sh cipher.sh --sender_name $SENDER_NAME --input $PATH_TO_INPUTFILES_FOLDER --policies $POLICIES_FILE
 ``` 
 For example, we make the "INTERNATIONAL_SUPPLIER" actor request the encryption of all files in `../input_files/` with the `../json_files/policies.json` policies with the following command 
 ```terminal
-edo@docker-container:/MARTSIA-Demo/sh_files#:~$ sh cipher.sh --sender_name INTERNATIONAL_SUPPLIER --input ../input_files/ --policies ../json_files/policies.json
+edo@docker-container:/BLINK/sh_files#:~$ sh cipher.sh --sender_name INTERNATIONAL_SUPPLIER --input ../input_files/ --policies ../json_files/policies.json
 ```
-In the terminal where the "INTERNATIONAL_SUPPLIER" is running you can see the id's associated to every file (in the MARTSIA context, _slices_), along with the message id, the IPFS hash and the transaction hash. For example:
+In the terminal where the "INTERNATIONAL_SUPPLIER" is running you can see the id's associated to every file (in the BLINK context, _slices_), along with the message id, the IPFS hash and the transaction hash. For example:
 ```
 slice id export_document_slice1.pdf: 10965784126362483592
 slice id export_document_slice2.pdf: 11205656448068653371
