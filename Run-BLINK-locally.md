@@ -4,15 +4,15 @@
 - [Access to data](#access-to-data)
 
 ## Set the environment
-After deploying the contract, move to the `MARTSIA-Demo/src` folder and open the .env file with a text editor as follows
+After deploying the contract, move to the `BLINK/src` folder and open the .env file with a text editor as follows
 ```terminal
-edo@docker-container:/MARTSIA-Demo/src#:~$ nano .env
+edo@docker-container:/BLINK/src#:~$ nano .env
 ```
 (The container comes endowed with `nano`, but feel free to install alternative IDEs of your choice).
 Below, you can find a default example of which entries the file must contain:
 ```python
 # Smart Contract Address
-CONTRACT_ADDRESS_MARTSIA="<smart_contract_address>"
+CONTRACT_ADDRESS_BLINK="<smart_contract_address>"
 
 # Environment variables
 HEADER=64
@@ -63,7 +63,7 @@ The constants associated with the actors are all in the form `<ACTOR>_ADDRESS` a
 By default, the file should appear as follows
 ```python
 # Smart Contract Address
-CONTRACT_ADDRESS_MARTSIA="0x3D163a2e9AbD5142FB118C44204e9556d1a61C19"
+CONTRACT_ADDRESS_BLINK="0x3d8D93a23016F33d3e05eea20004e8bB9f528845"
 
 # Environment variables
 HEADER=64
@@ -71,53 +71,56 @@ SERVER_SNI_HOSTNAME="DI-Sapienza"
 
 # Names, addresses and keys
 AUTHORITY1_NAME="AUTH1"
-AUTHORITY1_ADDRESS="0x990B35b0946844c93A5cCdB2Cf2E1bCCE775b973"
-AUTHORITY1_PRIVATEKEY="0x82edae5058787369345860519751063348d9e2f096c4900c41d4953b3158d024"
+AUTHORITY1_ADDRESS="0x34dD69FD8922D3DA1FF0F0fdfEd1f59dc0d0A053"
+AUTHORITY1_PRIVATEKEY="0x3cebcf17c5578bc885f60248c893f720873718bf3e8e635f4cb470eb128c21f1"
 
 AUTHORITY2_NAME="AUTH2"
-AUTHORITY2_ADDRESS="0xf7a75671d5c56e470Ef40306A0ca1E8dECd7FbF7"
-AUTHORITY2_PRIVATEKEY="0x0a59677ac470f0ca51722be4515f195a20cc72d4ec31fa456956cd3b46da763f"
-
+AUTHORITY2_ADDRESS="0x7905929b52E9b8d8a4B7F31eB626061C88F400D1"
+AUTHORITY2_PRIVATEKEY="0xad0d43f9300b71477fb59e7e1259f02d66ecc3aa8d4cec7178a893ce3f141168"
+ 
 AUTHORITY3_NAME="AUTH3"
-AUTHORITY3_ADDRESS="0x76Dd4d87d2147a076B065342D7610Fe3A55Cd248"
-AUTHORITY3_PRIVATEKEY="0xf3ab959c7e4d6803eb9783349f52e89c17546f3d9fae5d054d141bce728540ef"
+AUTHORITY3_ADDRESS="0x82FD54e34481C83471A28272879FcB7466975a9D"
+AUTHORITY3_PRIVATEKEY="0xb2cad10e8cfea10656f6fad388ff9504094c08c2b5613cf957b928d76c6cfa4c"
 
 AUTHORITY4_NAME="AUTH4"
-AUTHORITY4_ADDRESS="0x3ca857e3e6C6d7F68944C6FE7EBa6fE28D5ba1aa"
-AUTHORITY4_PRIVATEKEY="0x266e685c4d12ba5549553f1c33ac41f524104ed002c9b99dcf62bcc582d120e8"
+AUTHORITY4_ADDRESS="0x4B1B5f44b6079CC8d59620E335df20b12f6bC836"
+AUTHORITY4_PRIVATEKEY="0x3a22a67130a476a7db600dd53ea5f506120d51a0097de26268a272d695e940fd"
 
-CERTIFIER_ADDRESS="0x4f21892f99a0bEC105A6c130c7B0D5613C117A11"
-CERTIFIER_PRIVATEKEY="0x0118552def9b0b3b1963d644bf7dd57456f9ae9597c227de2e1d3ba1a3fd2e74"
+CERTIFIER_ADDRESS="0x4ddAc18d07A5722D21623af09d199DfEcbf33b72"
+CERTIFIER_PRIVATEKEY="0xa8e33c07bcaa004464915144e59f43ed34c11781d46ecd825fed506c822ec081"
 
 # Addresses and private keys of the actors involved in your run below (change the actor names, if need be)
-MANUFACTURER_ADDRESS="0x7364cc4E7F136a16a7c38DE7205B7A5b18f17258"
-MANUFACTURER_PRIVATEKEY="0x2e78ccaac0156ec23652b710c05e3076de558a12addbeb6949817b93c557e857"
+CUSTOMER1_ADDRESS="0x542b0a8e863b1C620b542D76Fa1040b6cdeE3E8C"
+CUSTOMER1_PRIVATEKEY="0xbd0be924ea68687b0ffffcfeba2a08c0dd12cb66e249aa6f444b8f32886fee93"
 
-INTERNATIONAL_SUPPLIER_ADDRESS="0xa5B6B3729Cf8f377EF6F97d87C49661b36Ed02bB"
-INTERNATIONAL_SUPPLIER_PRIVATEKEY="0x4f81120a31e3acb68d87b242dd0076247e83d08d85cc97b1b8c395ffda9bc43d"
+CGI_ADDRESS="0x743fa1F4eA620202Cddfcd36626C737b92cbF7e9"
+CGI_PRIVATEKEY="0x2b5b5d65de4f06d9107df9e23754f58d795949eb87703f9bd680055dc88b2df9"
 
-NATIONAL_CUSTOMS_ADDRESS="0xb885E5701a3A4714799eE906f4Aa7C297f16D90a"
-NATIONAL_CUSTOMS_PRIVATEKEY="0xc0df5489a93d9d82a624a789e70fd00fa2c15b4187102a4494d4a2b65b243531"
+BANK_ADDRESS="0xD065041E2920cfe1Cd613C612Fa4a75a01EeFfa5"
+BANK_PRIVATEKEY="0x337c1a882f67c14f09ae75bd0b9d79a6940defb7af91d3b4294cbe11ac98254b"
 
-INTERNATIONAL_CUSTOMS_ADDRESS="0x0882271d553738aB2b238F7a95fa7Ce0DE171EF5"
-INTERNATIONAL_CUSTOMS_PRIVATEKEY="0xb1f87da1bf859936ce7baebc40a8cd309c13eaef22769538510e6ea0a5b64a61"
+CUSTOMER2_ADDRESS="0x18F0614bA164754F0e1e97f5CA0D888a484a7a89"
+CUSTOMER2_PRIVATEKEY="0x9ca466ab1a53522a5469cca74366ec33f226fc893980424475bdd15eb9a921a1"
 
-INTERNATIONAL_CARRIER_ADDRESS="0xaA799c5cF973b4efe8386D4AcEfdAa2BF8e76Ab3"
-INTERNATIONAL_CARRIER_PRIVATEKEY="0x79b5e533324a3a7273616c4586959d9fc78723c1036e86ca1a9c3aaaef6953e2"
+CUSTOMER3_ADDRESS="0x12637DDF7c681084a29186A26c31a28e9f3511e8"
+CUSTOMER3_PRIVATEKEY="0x4f072cfb054f4a1ce5bd2d70681a8a7f40bbf38c913d4f839f4707a1dfbf5423"
+PROCESS_INSTANCE_ID=17193858980415092403
+SERVER_ADDRESS=10.183.122.1
+
 ```
-These pre-built addresses and private keys are from the accounts generated within the Ganache workspace from the Mnemonic of the [simplified start-up](https://github.com/apwbs/MARTSIA-Demo/wiki/Requirements,-installation-and-preliminary-operations#deploy-the-smart-contract-locally-on-ganache).
+These pre-built addresses and private keys are from the accounts generated within the Ganache workspace from the Mnemonic of the [simplified start-up](https://github.com/apwbs/BLINK/wiki/Requirements,-installation-and-preliminary-operations#deploy-the-smart-contract-locally-on-ganache).
 
-If you choose the [simplified start-up](https://github.com/apwbs/MARTSIA-Demo/wiki/Requirements,-installation-and-preliminary-operations#deploy-the-smart-contract-locally-on-ganache), it should already be ready to run with the right accounts from Ganache. The only difference should be the value of the parameter "CONTRACT_ADDRESS_MARTSIA". 
+If you choose the [simplified start-up](https://github.com/apwbs/BLINK/wiki/Requirements,-installation-and-preliminary-operations#deploy-the-smart-contract-locally-on-ganache), it should already be ready to run with the right accounts from Ganache. The only difference should be the value of the parameter "CONTRACT_ADDRESS_BLINK". 
 
-On the other hand, if you choose the [standard start-up](https://github.com/apwbs/MARTSIA-Demo/wiki/Requirements,-installation-and-preliminary-operations#deploy-the-smart-contract-locally-on-ganache), you need to modify the file and provide for each role a configuration address/key pair from Ganache. In Ganache, the addresses are in clear and the associated private keys can be found by clicking on the key icons to the right. This procedure may require a few copy-paste rounds. Please make sure to put the right values in the right spots!
+On the other hand, if you choose the [standard start-up](https://github.com/apwbs/BLINK/wiki/Requirements,-installation-and-preliminary-operations#deploy-the-smart-contract-locally-on-ganache), you need to modify the file and provide for each role a configuration address/key pair from Ganache. In Ganache, the addresses are in clear and the associated private keys can be found by clicking on the key icons to the right. This procedure may require a few copy-paste rounds. Please make sure to put the right values in the right spots!
 
 Here, if you want, you can customize the system, for example change the number of Authorities or the actors.
 
-If you chose another "Common Name" during the [generation of the SSL Certificates for the server](https://github.com/apwbs/MARTSIA-Demo/wiki/Requirements,-installation-and-preliminary-operations#generate-the-ssl-certificates), you need to change the value of the "SERVER_SNI_HOSTNAME" parameter.
+If you chose another "Common Name" during the [generation of the SSL Certificates for the server](https://github.com/apwbs/BLINK/wiki/Requirements,-installation-and-preliminary-operations#generate-the-ssl-certificates), you need to change the value of the "SERVER_SNI_HOSTNAME" parameter.
 
-To conclude, move to the `MARTSIA-Demo/sh_files` within your container and run
+To conclude, move to the `BLINK/sh_files` within your container and run
 ```terminal
-edo@docker-container:/MARTSIA-Demo/sh_files#:~$ sh db_and_IPFS.sh
+edo@docker-container:/BLINK/sh_files#:~$ sh db_and_IPFS.sh
 ``` 
 In this manner, we create the auxiliary relational tables to store temporary data (yellow pages, seeds, RSA private keys, etc.) and we start IPFS.
 

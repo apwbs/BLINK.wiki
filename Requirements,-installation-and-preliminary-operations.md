@@ -112,7 +112,7 @@ Now click 'NEW WORKSPACE' and choose a name of your choice.
 
 For this tutorial, you can initiate Ganache in two ways:
 
-1) **Simplified start-up**: go to the 'ACCOUNTS & KEYS' section and enter the Mnemonic `control pulse code indoor off imitate uncover lesson fragile isolate fault blast`. In this way, you will not have to perform a cumbersome step of copying and pasting addresses and private keys afterwards
+1) **Simplified start-up**: go to the 'ACCOUNTS & KEYS' section and enter the Mnemonic `used vacant ill boss walk clip primary mango frequent scene riot salmon`. In this way, you will not have to perform a cumbersome step of copying and pasting addresses and private keys afterwards
 
 2) **Standard start-up**: start Ganache without setting any options. Further copy-and-paste steps for addresses and private keys will be required afterwards
 
