@@ -291,7 +291,7 @@ edo@ubuntu-home:~$ docker exec -it blink_container bash
 
 Move to `BLINK/sh_files` and run
 ```terminal
-edo@docker-container:/BLINK/sh_files#:~$ sh decipher.sh --message_id $MESSAGE_ID --requester_name $READER_NAME --output_folder $PATH_TO_OUTPUT_FOLDER --function getApplicationForm
+edo@docker-container:/BLINK/sh_files#:~$ sh decipher.sh --message_id $MESSAGE_ID --requester_name $READER_NAME --output_folder $PATH_TO_OUTPUT_FOLDER --function $FUNCTION
 ```
 `$MESSAGE_ID` is the identifier of the message. As mentioned earlier, for simplicity, in this demo, the `$MESSAGE_ID` can be specified either with the numeric identifier itself or directly as the string "last_message_id". `$READER_NAME` instead is the name of the Reader who is performing the action.
 
