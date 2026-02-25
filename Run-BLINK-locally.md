@@ -272,18 +272,18 @@ This last step can be seen as two separated phases. First, the Reader asks each 
 
  To read the decrypted data, if needed, open a new Docker instance with 
 ```terminal
-edo@ubuntu-home:~$ docker exec -it martsia_ethereum_container bash
+edo@ubuntu-home:~$ docker exec -it blink_container bash
 ```
 
-Move to `MARTSIA-Demo/sh_files` and run
+Move to `BLINK/sh_files` and run
 ```terminal
-edo@docker-container:/MARTSIA-Demo/sh_files#:~$ sh decipher.sh --message_id $MESSAGE_ID --slice_id $SLICE_ID --requester_name $READER_NAME --output_folder $PATH_TO_OUTPUT_FOLDER
+edo@docker-container:/BLINK/sh_files#:~$ sh decipher.sh --message_id $MESSAGE_ID --slice_id $SLICE_ID --requester_name $READER_NAME --output_folder $PATH_TO_OUTPUT_FOLDER
 ```
 `$MESSAGE_ID` is the identifier of the message and `$SLICE_ID` the item you wish to inspect. As mentioned earlier, for simplicity, in this demo, the `$MESSAGE_ID` can be specified either with the numeric identifier itself or directly as the string "last_message_id". The `$SLICE_ID` instead can be provided again as numeric identifier, as "sliceX" where X is the slice number or directly by the name of the file encrypted. `$READER_NAME` instead is the name of the Reader who is performing the action.
 
 For example 
 ```terminal
-edo@docker-container:/MARTSIA-Demo/sh_files#:~$ sh decipher.sh --message_id last_message_id --slice_id slice1 --requester_name MANUFACTURER --output_folder ../output_files/
+edo@docker-container:/BLINK/sh_files#:~$ sh decipher.sh --message_id last_message_id --slice_id slice1 --requester_name MANUFACTURER --output_folder ../output_files/
 ```
 If the policy allows it, you will see the requested item in clear in the output folder you specified. 
 
