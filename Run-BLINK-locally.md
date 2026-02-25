@@ -240,10 +240,10 @@ For example, a set of default policies to access the items is saved in the `BLIN
 ```
 You can write your own policies, but they must be in a `.json` format, structured like the lines above (one policy per filename, which we assume to be unique). More details about the syntax can be found in [this paper](https://arxiv.org/abs/2303.17977). We shall refer to the policy file as `$POLICIES_FILE`.
 
-The `$FUNCTION` field is necessary to specify which smart contract function to invoke. The code of the smart contract can be found here [smart contract code](https://github.com/apwbs/BLINK/blob/main/blockchain/contracts/CGSContract.sol). The functions inside the smart contract represent the function present in Table 7 of the paper. Each function has a `set` and a `get`. The former is for the encryption phase, while the latter for the decryption. For example, the `Send application form` function inside Table 7 of the paper has a correspoding `setApplicationForm` and `getApplicationForm` inside the smart contract. 
+The `$FUNCTION` field is necessary to specify which smart contract function to invoke. The code of the smart contract can be found here [smart contract code](https://github.com/apwbs/BLINK/blob/main/blockchain/contracts/CGSContract.sol). The functions inside the smart contract represent the function present in Table 7 of the [BLINK: Blockchain-Linked Network for Credit Guarantee Institutions](https://doi.org/10.1186/s40854-025-00880-y) paper. Each function has a `set` and a `get`. The former is for the encryption phase, while the latter for the decryption. For example, the `Send application form` function inside Table 7 of the paper has a correspoding `setApplicationForm` and `getApplicationForm` inside the smart contract. 
 
 
-In the following table, you can find all the correspondences between the functions inside Table 7 of the paper and the functions implemented inside the smart contract.
+In the following table, you can find all the correspondences between the functions inside Table 7 of the paper [BLINK: Blockchain-Linked Network for Credit Guarantee Institutions](https://doi.org/10.1186/s40854-025-00880-y) and the functions implemented inside the [smart contract](https://github.com/apwbs/BLINK/blob/main/blockchain/contracts/CGSContract.sol).
 
 | Table 7 function          	| Smart contract set function 	| Smart contract get function 	|
 |---------------------------	|-----------------------------	|-----------------------------	|
