@@ -244,14 +244,13 @@ The `$FUNCTION` field is necessary to specify which smart contract function to i
 
 In the following table, you can find all the correspondances between the functions inside Table 7 of the paper and the functions implemented inside the smart contract.
 
-```{r two_col_table, echo=FALSE}
 df <- data.frame(
-  `Column 1` = c("Item A", "Item B", "Item C"),
-  `Column 2` = c("Value A", "Value B", "Value C"),
+  `Table 7 function (paper)` = c("Item A", "Item B", "Item C"),
+  `Smart contract function`  = c("Value A", "Value B", "Value C"),
   check.names = FALSE
 )
 
-knitr::kable(df, align = c("r", "l"))
+knitr::kable(df, align = c("l", "l"))
 
 To retrieve the necessary public parameters for the encryption phase and to encrypt the files, run the following command from a Docker instance within `BLINK/sh_files`
 ```terminal
