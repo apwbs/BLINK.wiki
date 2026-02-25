@@ -240,6 +240,18 @@ For example, a set of default policies to access the items is saved in the `BLIN
 ```
 You can write your own policies, but they must be in a `.json` format, structured like the lines above (one policy per filename, which we assume to be unique). More details about the syntax can be found in [this paper](https://arxiv.org/abs/2303.17977). We shall refer to the policy file as `$POLICIES_FILE`.
 
+The `$FUNCTION` field is necessary to specify which smart contract function to invoke. The code of the smart contract can be found here [smart contract code](https://github.com/apwbs/BLINK/blob/main/blockchain/contracts/CGSContract.sol). The functions inside the smart contract represent the function present in Table 7 of the paper. Each function has a `set` and a `get`. The former is for the encryption phase, while the latter for the decryption. For example, the `Send application form` function inside Table 7 of the paper has a correspoding `setApplicationForm` and `getApplicationForm` inside the smart contract. 
+
+In the following table, you can find all the correspondances between the functions inside Table 7 of the paper and the functions implemented inside the smart contract.
+
+```{r two_col_table, echo=FALSE}
+df <- data.frame(
+  `Column 1` = c("Item A", "Item B", "Item C"),
+  `Column 2` = c("Value A", "Value B", "Value C"),
+  check.names = FALSE
+)
+
+knitr::kable(df, align = c("r", "l"))
 
 To retrieve the necessary public parameters for the encryption phase and to encrypt the files, run the following command from a Docker instance within `BLINK/sh_files`
 ```terminal
