@@ -231,7 +231,7 @@ This method keeps all Authority processes within a single console instead of ope
 ## Document encryption
 The text documents or binary files to be encrypted must be saved into a folder (from now on, `$PATH_TO_INPUTFILES_FOLDER`). In this example, we use the `BLINK/input_files` folder, where four example items are preloaded (`/cgi/2_Modulo_richiesta_attivazione_garanzia_(enforcement).pdf`, `/customer/1_Modello_di_richiesta_adesione.docx`, `/customer/second_step/4_dichiarazione_iscrizione_CCAA.pdf`, `/enforcement/bank1/1_Modello_di_richiesta_adesione.docx`, `/enforcement/cgi1/3_Modulo_autocertificazione_per_antimafia.pdf`, `/enforcement/cgi2/7a_Modulo_richiesta_attivazione_garanzia_(enforcement).pdf` and `/enforcement/cgi3/8_Proposta_transattiva.pdf`).
 
-A set of default policies to access the items is saved in the `BLINK/json_files/policies.json` file:
+For example, a set of default policies to access the items is saved in the `BLINK/json_files/cgi/policies.json` file:
 ```json
 {
     "2_Modulo richiesta attivazione garanzia (enforcement).pdf": "(BANK@AUTH4 or CGI@AUTH2)"
@@ -245,11 +245,11 @@ To retrieve the necessary public parameters for the encryption phase and to encr
 ```terminal
 edo@docker-container:/BLINK/sh_files#:~$ sh cipher.sh --sender_name $SENDER_NAME --input $PATH_TO_INPUTFILES_FOLDER --policies $POLICIES_FILE
 ``` 
-For example, we make the "INTERNATIONAL_SUPPLIER" actor request the encryption of all files in `../input_files/` with the `../json_files/policies.json` policies with the following command 
+For example, we make the "CGI_ADDRESS" actor request the encryption of all files in `../input_files/` with the `../json_files/cgi/policies.json` policies with the following command 
 ```terminal
-edo@docker-container:/BLINK/sh_files#:~$ sh cipher.sh --sender_name INTERNATIONAL_SUPPLIER --input ../input_files/ --policies ../json_files/policies.json
+edo@docker-container:/BLINK/sh_files#:~$ sh cipher.sh --sender_name CGI_ADDRESS --input ../input_files/ --policies ../json_files/policies.json
 ```
-In the terminal where the "INTERNATIONAL_SUPPLIER" is running you can see the id's associated to every file (in the BLINK context, _slices_), along with the message id, the IPFS hash and the transaction hash. For example:
+In the terminal where the "CGI_ADDRESS" is running you can see the id's associated to every file (in the BLINK context, _slices_), along with the message id, the IPFS hash and the transaction hash. For example:
 ```
 slice id export_document_slice1.pdf: 10965784126362483592
 slice id export_document_slice2.pdf: 11205656448068653371
