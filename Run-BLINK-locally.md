@@ -148,7 +148,7 @@ or create a Docker group to solve the problem once and for all following [this D
 ```terminal
 edo@ubuntu-home:~$ ./$GANACHE_FILE
 ```
-where `$GANACHE_FILE` is the AppImage file you [installed](https://github.com/apwbs/MARTSIA-Demo/wiki/Requirements,-installation-and-preliminary-operations#set-up-the-smart-contract) and open the [previously created workspace](https://github.com/apwbs/MARTSIA-Demo/wiki/Requirements,-installation-and-preliminary-operations#deploy-the-smart-contract-locally-on-ganache).
+where `$GANACHE_FILE` is the AppImage file you [installed](https://github.com/apwbs/BLINK/wiki/Requirements,-installation-and-preliminary-operations#set-up-the-smart-contract) and open the [previously created workspace](https://github.com/apwbs/BLINK/wiki/Requirements,-installation-and-preliminary-operations#deploy-the-smart-contract-locally-on-ganache).
 
 Then, run a new Docker instance with
 ```terminal
@@ -158,25 +158,25 @@ edo@ubuntu-home:~$ docker exec -it blink_container bash
 You can find the following set of default roles in `BLINK/json_files/roles.json`:
 ```json
 {
-    "MANUFACTURER": "MANUFACTURER@AUTH1",
-    "INTERNATIONAL_SUPPLIER": ["INTERNATIONAL@AUTH2", "SUPPLIER@AUTH3", "SUPPLIER@AUTH4"],
-    "NATIONAL_CUSTOMS": ["CUSTOMS@AUTH1", "CUSTOMS@AUTH4"],
-    "INTERNATIONAL_CUSTOMS": ["CUSTOMS@AUTH1", "INTERNATIONAL@AUTH2"],
-    "INTERNATIONAL_CARRIER": ["INTERNATIONAL@AUTH3", "CARRIER@AUTH2"]
+    "CUSTOMER1": "CUSTOMER1@AUTH1",
+    "CGI": ["CGI@AUTH2"],
+    "BANK": ["BANK@AUTH4"],
+    "CUSTOMER2": ["CUSTOMER2@AUTH1"],
+    "CUSTOMER3": ["CUSTOMER3@AUTH3"]
 }
 ```
 If you defined in the `.env` file different actors or you want to change these attributes, feel free to edit this file.
 
-To initialize MARTSIA using a custom metadata file (say, `$CUSTOM_FILE`), within the Docker container, run the following command from the `MARTSIA-Demo/sh_files` folder
+To initialize MARTSIA using a custom metadata file (say, `$CUSTOM_FILE`), within the Docker container, run the following command from the `BLINK/sh_files` folder
 
 ```terminal
-edo@docker-container:/MARTSIA-Demo/sh_files#:~$ sh certifications.sh --input $CUSTOM_FILE
+edo@docker-container:/BLINK/sh_files#:~$ sh certifications.sh --input $CUSTOM_FILE
 ```
 
-For example, we initialize MARTSIA using the `roles.json` file in the `MARTSIA-Demo/json_files` folder
+For example, we initialize BLINK using the `roles.json` file in the `BLINK/json_files` folder
 
 ```terminal
-edo@docker-container:/MARTSIA-Demo/sh_files#:~$ sh certifications.sh --input ../json_files/roles.json
+edo@docker-container:/BLINK/sh_files#:~$ sh certifications.sh --input ../json_files/roles.json
 ```
 
 This command stores on chain the necessary metadata about all the Readers, including their attributes and blockchain addresses.
@@ -185,16 +185,16 @@ The registration of the actors’ metadata triggers the start of a new process i
 ```
 process instance id: 14925635490112570688
 ```
-The process instance identifier will be automatically added to the `MARTSIA-Demo/src/.env` file.
+The process instance identifier will be automatically added to the `BLINK/src/.env` file.
 
 ## Initializing Authorities
 
 ### Method 1: Multiple Consoles
 
-To initialize the Authorities, move to `MARTSIA-Demo/sh_files` from a regular console (not inside the container) and execute the following command:
+To initialize the Authorities, move to `BLINK/sh_files` from a regular console (not inside the container) and execute the following command:
 
 ```terminal
-edo@ubuntu-home/MARTSIA-Demo/sh_files:~$ bash authorities.sh
+edo@ubuntu-home/BLINK/sh_files:~$ bash authorities.sh
 ```
 
 This script will start "n" consoles, depending on how many Authorities there are. At the end of this operation, all the Authorities will be initialized and ready to answer requests for partial decryption keys from the actors.
