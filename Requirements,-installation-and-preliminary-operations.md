@@ -33,23 +33,23 @@ edo@ubuntu-home:~$ docker pull apwbs/martsia:martsia_ethereum
 
 Clone this repo on your computer with 
 ```terminal
-edo@ubuntu-home:~$ git clone https://github.com/apwbs/MARTSIA-Demo.git
+edo@ubuntu-home:~$ git clone https://github.com/apwbs/BLINK.git
 ```
-In the following, we will refer to the **absolute path** of the directory in which you cloned the project as `$PATH_TO_REPO_FOLDER`. At the end of the cloning, you should find a directory named `MARTSIA-Demo` inside `$PATH_TO_REPO_FOLDER`.
+In the following, we will refer to the **absolute path** of the directory in which you cloned the project as `$PATH_TO_REPO_FOLDER`. At the end of the cloning, you should find a directory named `BLINK` inside `$PATH_TO_REPO_FOLDER`.
 After that, start one or more containers from the image previously downloaded. To do this, run 
 ```terminal
 edo@ubuntu-home:~$ docker images
 ```
-and copy the 'IMAGE ID' of the martsia_ethereum image created at the previous step (e.g., `5927c8edcaf6`; we will refer to it as `$IMAGE_ID`). Then, 
+and copy the 'IMAGE ID' of the martsia_ethereum image created at the previous step (e.g., `ce6ba5452b04`; we will refer to it as `$IMAGE_ID`). Then, 
 run 
 ```terminal
-edo@ubuntu-home:~$ docker run -it --name martsia_ethereum_container --network host -v $PATH_TO_REPO_FOLDER/MARTSIA-Demo/:/MARTSIA-Demo $IMAGE_ID
+edo@ubuntu-home:~$ docker run -it --name blink_container --network host -v $PATH_TO_REPO_FOLDER/BLINK/:/BLINK $IMAGE_ID
 ```
 to create a container starting from that image. At this stage, you should see a prompt in your terminal logged as `root` in the container instance.
 
-Move to `MARTSIA-Demo` from within your container instance, as from now on that is the environment from which we operate:
+Move to `BLINK` from within your container instance, as from now on that is the environment from which we operate:
 ```terminal
-edo@docker-container: cd MARTSIA-Demo
+edo@docker-container: cd BLINK
 ```
 #### A note about containers
 To run the same first instance of a previously created container again, run `docker start martsia_ethereum_container`, then run 
