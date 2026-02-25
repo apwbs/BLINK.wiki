@@ -245,11 +245,15 @@ The `$FUNCTION` field is necessary to specify which smart contract function to i
 
 In the following table, you can find all the correspondences between the functions inside Table 7 of the paper and the functions implemented inside the smart contract.
 
-| asd 	| asdasdasdasddas 	|
-|-----	|-----------------	|
-| vg  	| bbbbb           	|
-|     	|                 	|
-|     	|                 	|
+| Table 7 function          	| Smart contract set function 	| Smart contract get function 	|
+|---------------------------	|-----------------------------	|-----------------------------	|
+| Send application form     	| setApplicationForm          	| getApplicationForm          	|
+| Guarantee confirmation    	| setGuaranteeConfirmation    	| getGuaranteeConfirmation    	|
+| Loan request              	| setLoanRequest              	| getLoanRequest              	|
+| Claim guarantee           	| setGuaranteeClaim           	| getGuaranteeClaim           	|
+| Allow payment to bank     	| setAllowPayment             	| getAllowPayment             	|
+| Claim guarantee guarantor 	| setGuaranteeClaimGuarantor  	| getGuaranteeClaimGuarantor  	|
+| Reject Payment            	| setRejectPayment            	| getRejectPayment            	|
 
 To retrieve the necessary public parameters for the encryption phase and to encrypt the files, run the following command from a Docker instance within `BLINK/sh_files`
 ```terminal
