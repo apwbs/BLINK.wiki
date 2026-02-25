@@ -242,19 +242,14 @@ You can write your own policies, but they must be in a `.json` format, structure
 
 The `$FUNCTION` field is necessary to specify which smart contract function to invoke. The code of the smart contract can be found here [smart contract code](https://github.com/apwbs/BLINK/blob/main/blockchain/contracts/CGSContract.sol). The functions inside the smart contract represent the function present in Table 7 of the paper. Each function has a `set` and a `get`. The former is for the encryption phase, while the latter for the decryption. For example, the `Send application form` function inside Table 7 of the paper has a correspoding `setApplicationForm` and `getApplicationForm` inside the smart contract. 
 
-In the following table, you can find all the correspondances between the functions inside Table 7 of the paper and the functions implemented inside the smart contract.
 
 In the following table, you can find all the correspondences between the functions inside Table 7 of the paper and the functions implemented inside the smart contract.
 
-```{r table7_mapping, echo=FALSE, results='asis'}
-df <- data.frame(
-  `Table 7 function (paper)` = c("Item A", "Item B", "Item C"),
-  `Smart contract function`  = c("Value A", "Value B", "Value C"),
-  check.names = FALSE
-)
-
-knitr::kable(df, format = "markdown", align = c("l","l"))
-```
+| asd 	| asdasdasdasddas 	|
+|-----	|-----------------	|
+| vg  	| bbbbb           	|
+|     	|                 	|
+|     	|                 	|
 
 To retrieve the necessary public parameters for the encryption phase and to encrypt the files, run the following command from a Docker instance within `BLINK/sh_files`
 ```terminal
