@@ -120,13 +120,13 @@ Finally click on 'START' in the top right-hand corner to launch Ganache. Keep th
 
 The following commands should work without any issues, but if you encounter some IP address or PORT problems, copy the IP of the RPC SERVER, the PORT NUMBER and the NETWORK ID variables (you can see them in the top header of the window, e.g., `127.0.0.1` in `HTTP://127.0.0.1:7545` for the RCP SERVER, `7545` for the PORT NUMBER and `5777` for the NETWORK ID) in the `module.exports[networks][development][host]` configuration value of the `$PATH_TO_REPO_FOLDER/MARTSIA-Demo/blockchain/truffle-config.js` file (lines 93, 94, 95).
 
-At this stage, the smart contract can be deployed onto the blockchain. To do so, enter the container instance you created before, navigate to the `MARTSIA-Demo/sh_files` folder, run 
+At this stage, the smart contract can be deployed onto the blockchain. To do so, enter the container instance you created before, navigate to the `BLINK/sh_files` folder, run 
 ```terminal
-edo@docker-container:/MARTSIA-Demo/sh_files#:~$ sh deployment.sh
+edo@docker-container:/BLINK/sh_files#:~$ sh deployment.sh
 ```
 and wait for the deployment of the contract on-chain.
 
 ## All set!
 Congratulations! You have just finished setting up the preliminary operations. Feel free to take a well-deserved moment of pride! Then, read next:
-[Run MARTSIA-Demo locally](https://github.com/apwbs/MARTSIA-Demo/wiki/Run-MARTSIA%E2%80%90Demo-locally).
+[Run BLINK locally](https://github.com/apwbs/BLINK/wiki/Run-BLINK-locally).
 
