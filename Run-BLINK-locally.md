@@ -244,6 +244,8 @@ The `$FUNCTION` field is necessary to specify which smart contract function to i
 
 In the following table, you can find all the correspondances between the functions inside Table 7 of the paper and the functions implemented inside the smart contract.
 
+In the following table, you can find all the correspondences between the functions inside Table 7 of the paper and the functions implemented inside the smart contract.
+
 ```{r table7_mapping, echo=FALSE, results='asis'}
 df <- data.frame(
   `Table 7 function (paper)` = c("Item A", "Item B", "Item C"),
@@ -252,11 +254,7 @@ df <- data.frame(
 )
 
 knitr::kable(df, format = "markdown", align = c("l","l"))
-
-
-- `echo=FALSE` hides the R code in the rendered README.
-- `results='asis'` ensures the Markdown table output from `kable()` is not re-processed. :contentReference[oaicite:0]{index=0}
-::contentReference[oaicite:1]{index=1}
+```
 
 To retrieve the necessary public parameters for the encryption phase and to encrypt the files, run the following command from a Docker instance within `BLINK/sh_files`
 ```terminal
