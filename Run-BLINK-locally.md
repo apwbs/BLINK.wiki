@@ -158,7 +158,7 @@ edo@ubuntu-home:~$ docker exec -it blink_container bash
 You can find the following set of default roles in `BLINK/json_files/roles.json`:
 ```json
 {
-    "CUSTOMER1": "CUSTOMER1@AUTH1",
+    "CUSTOMER1": ["CUSTOMER1@AUTH1"],
     "CGI": ["CGI@AUTH2"],
     "BANK": ["BANK@AUTH4"],
     "CUSTOMER2": ["CUSTOMER2@AUTH1"],
@@ -167,7 +167,7 @@ You can find the following set of default roles in `BLINK/json_files/roles.json`
 ```
 If you defined in the `.env` file different actors or you want to change these attributes, feel free to edit this file.
 
-To initialize MARTSIA using a custom metadata file (say, `$CUSTOM_FILE`), within the Docker container, run the following command from the `BLINK/sh_files` folder
+To initialize BLINK using a custom metadata file (say, `$CUSTOM_FILE`), within the Docker container, run the following command from the `BLINK/sh_files` folder
 
 ```terminal
 edo@docker-container:/BLINK/sh_files#:~$ sh certifications.sh --input $CUSTOM_FILE
@@ -183,7 +183,7 @@ This command stores on chain the necessary metadata about all the Readers, inclu
 
 The registration of the actors’ metadata triggers the start of a new process instance. You should read among the output lines something like the following
 ```
-process instance id: 14925635490112570688
+process instance id: 16130431694997989465
 ```
 The process instance identifier will be automatically added to the `BLINK/src/.env` file.
 
@@ -214,15 +214,15 @@ Alternatively, you can start all Authorities within a single console:
 
 1. Open a new Docker instance:
    ```terminal
-   edo@ubuntu-home:~$ docker exec -it martsia_ethereum_container bash
+   edo@ubuntu-home:~$ docker exec -it blink_container bash
    ```
 2. Change directory:
    ```terminal
-   edo@docker-container:#:~$ cd /MARTSIA-Demo/sh_files
+   edo@docker-container:#:~$ cd /BLINK/sh_files
    ```
 3. Run the alternative script:
    ```terminal
-   edo@docker-container:/MARTSIA-Demo/sh_files#:~$ sh authorities_Single_Console.sh
+   edo@docker-container:/BLINK/sh_files#:~$ sh authorities_Single_Console.sh
    ```
 
 This method keeps all Authority processes within a single console instead of opening multiple terminal instances. Also in this case, you should leave the console in IDLE.
