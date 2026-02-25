@@ -245,9 +245,9 @@ To retrieve the necessary public parameters for the encryption phase and to encr
 ```terminal
 edo@docker-container:/BLINK/sh_files#:~$ sh cipher.sh --sender_name $SENDER_NAME --input $PATH_TO_INPUTFILES_FOLDER --policies $POLICIES_FILE
 ``` 
-For example, we make the "CUSTOMER1" actor request the encryption of all files in `../input_files/` with the `../json_files/cgi/policies.json` policies with the following command 
+For example, we make the "CUSTOMER1" actor request the encryption of the first step files in `../input_files/customer/` with the `../json_files/customer/first_step/policies.json` policies with the following command 
 ```terminal
-edo@docker-container:/BLINK/sh_files#:~$ sh cipher.sh --sender_name CUSTOMER1 --input ../input_files/ --policies ../json_files/policies.json
+edo@docker-container:/BLINK/sh_files#:~$ sh cipher.sh --sender_name CUSTOMER1 --input ../input_files/customer/ --policies ../json_files/customer/first_step/policies.json --function setApplicationForm
 ```
 In the terminal where the "CUSTOMER1" is running you can see the id's associated to every file (in the BLINK context, _slices_), along with the message id, the IPFS hash and the transaction hash. For example:
 ```
