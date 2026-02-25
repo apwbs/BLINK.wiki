@@ -128,15 +128,15 @@ Let this service instance run on its own.
 
 If you ever wish to reset all the auxiliary relational tables to start from scratch you can run the following command
 ```terminal
-edo@docker-container:/MARTSIA-Demo/sh_files#:~$ sh reset_db.sh
+edo@docker-container:/BLINK/sh_files#:~$ sh reset_db.sh
 ```
 
-## Initialize the MARTSIA-Demo application
+## Initialize the BLINK application
 
-Every time you wish to play with MARTSIA, a terminal with the container instance up and running is necessary.
+Every time you wish to play with BLINK, a terminal with the container instance up and running is necessary.
 If you do not have any opened container, neither IPFS, execute this command and **perform the actions above**:
 ```terminal
-edo@ubuntu-home:~$ docker start martsia_ethereum_container && docker attach martsia_ethereum_container
+edo@ubuntu-home:~$ docker start blink_container && docker attach blink_container
 ```
 If you encounter a permission error, re-run
 ```terminal
@@ -152,10 +152,10 @@ where `$GANACHE_FILE` is the AppImage file you [installed](https://github.com/ap
 
 Then, run a new Docker instance with
 ```terminal
-edo@ubuntu-home:~$ docker exec -it martsia_ethereum_container bash
+edo@ubuntu-home:~$ docker exec -it blink_container bash
 ```
 
-You can find the following set of default roles in `MARTSIA-Demo/json_files/roles.json`:
+You can find the following set of default roles in `BLINK/json_files/roles.json`:
 ```json
 {
     "MANUFACTURER": "MANUFACTURER@AUTH1",
