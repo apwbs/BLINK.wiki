@@ -63,7 +63,7 @@ The constants associated with the actors are all in the form `<ACTOR>_ADDRESS` a
 By default, the file should appear as follows
 ```python
 # Smart Contract Address
-CONTRACT_ADDRESS_BLINK="0x3d8D93a23016F33d3e05eea20004e8bB9f528845"
+CONTRACT_ADDRESS_BLINK="0x15F41243778fD566483284bF5303c618d1005557"
 
 # Environment variables
 HEADER=64
@@ -184,7 +184,7 @@ This command stores on chain the necessary metadata about all the Readers, inclu
 
 The registration of the actors’ metadata triggers the start of a new process instance. You should read among the output lines something like the following
 ```
-process instance id: 16130431694997989465
+process instance id: 17337256698876041781
 ```
 The process instance identifier will be automatically added to the `BLINK/src/.env` file.
 
@@ -243,7 +243,7 @@ You can write your own policies, but they must be in a `.json` format, structure
 
 To retrieve the necessary public parameters for the encryption phase and to encrypt the files, run the following command from a Docker instance within `BLINK/sh_files`
 ```terminal
-edo@docker-container:/BLINK/sh_files#:~$ sh cipher.sh --sender_name $SENDER_NAME --input $PATH_TO_INPUTFILES_FOLDER --policies $POLICIES_FILE
+edo@docker-container:/BLINK/sh_files#:~$ sh cipher.sh --sender_name $SENDER_NAME --input $PATH_TO_INPUTFILES_FOLDER --policies $POLICIES_FILE --function $FUNCTION
 ``` 
 For example, we make the "CUSTOMER1" actor request the encryption of the first step files in `../input_files/customer/` with the `../json_files/customer/first_step/policies.json` policies with the following command 
 ```terminal
@@ -251,9 +251,9 @@ edo@docker-container:/BLINK/sh_files#:~$ sh cipher.sh --sender_name CUSTOMER1 --
 ```
 In the terminal where the "CUSTOMER1" is running you can see the id's associated to every file (in the BLINK context, _slices_), along with the message id, the IPFS hash and the transaction hash. For example:
 ```
-message id: 12139031285529502137
-ipfs hash: QmaWxeDArdLSnkLmT9oThiqpXM5358TikFuhDARxbCvL1A
-tx_hash: 0x985a922accd7a5724747fa99a85e3d30b9fa72d5e10060d76a95d2b4bb1b6855
+message id: 10132561049322976754
+ipfs hash: Qmbandtuhw1gMXu9AaEci4V3hAJuyBH3W7RTfAYgP8ekEh
+tx_hash: 0xf297fbb8c5774312aa299c34ab51020029d000d3f4c2edaf87af7ebf4622bd52
 ```
 If you wish, you can keep somewhere the message ID (henceforth, `$MESSAGE_ID`) to decrypt the documents later. Alternatively, a simpler method for decrypting will be explained later.
 
@@ -262,7 +262,7 @@ If you want to see the encrypted document stored on IPFS, from within a terminal
 edo@docker-container:~$ ipfs cat $IPFS_HASH
 ```
 Where `$IPFS_HASH` is the value ipfs hash from the last script.
-For example: `ipfs cat QmaWxeDArdLSnkLmT9oThiqpXM5358TikFuhDARxbCvL1A`.
+For example: `ipfs cat Qmbandtuhw1gMXu9AaEci4V3hAJuyBH3W7RTfAYgP8ekEh`.
 
 It is absolutely incomprehensible, isn't it?
 
@@ -277,13 +277,13 @@ edo@ubuntu-home:~$ docker exec -it blink_container bash
 
 Move to `BLINK/sh_files` and run
 ```terminal
-edo@docker-container:/BLINK/sh_files#:~$ sh decipher.sh --message_id $MESSAGE_ID --slice_id $SLICE_ID --requester_name $READER_NAME --output_folder $PATH_TO_OUTPUT_FOLDER
+edo@docker-container:/BLINK/sh_files#:~$ sh decipher.sh --message_id $MESSAGE_ID --requester_name $READER_NAME --output_folder $PATH_TO_OUTPUT_FOLDER --function getApplicationForm
 ```
-`$MESSAGE_ID` is the identifier of the message and `$SLICE_ID` the item you wish to inspect. As mentioned earlier, for simplicity, in this demo, the `$MESSAGE_ID` can be specified either with the numeric identifier itself or directly as the string "last_message_id". The `$SLICE_ID` instead can be provided again as numeric identifier, as "sliceX" where X is the slice number or directly by the name of the file encrypted. `$READER_NAME` instead is the name of the Reader who is performing the action.
+`$MESSAGE_ID` is the identifier of the message. As mentioned earlier, for simplicity, in this demo, the `$MESSAGE_ID` can be specified either with the numeric identifier itself or directly as the string "last_message_id". `$READER_NAME` instead is the name of the Reader who is performing the action.
 
 For example 
 ```terminal
-edo@docker-container:/BLINK/sh_files#:~$ sh decipher.sh --message_id last_message_id --slice_id slice1 --requester_name MANUFACTURER --output_folder ../output_files/
+edo@docker-container:/BLINK/sh_files#:~$ sh decipher.sh --message_id 10132561049322976754 --requester_name CGI --output_folder ../output_files/cgi/ --function getApplicationForm
 ```
 If the policy allows it, you will see the requested item in clear in the output folder you specified. 
 
