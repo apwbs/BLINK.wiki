@@ -52,19 +52,19 @@ Move to `BLINK` from within your container instance, as from now on that is the 
 edo@docker-container: cd BLINK
 ```
 #### A note about containers
-To run the same first instance of a previously created container again, run `docker start martsia_ethereum_container`, then run 
-`docker attach martsia_ethereum_container`. To run _other_ independent instances of the same container, run `docker exec -it martsia_ethereum_container bash`. 
+To run the same first instance of a previously created container again, run `docker start blink_container`, then run 
+`docker attach blink_container`. To run _other_ independent instances of the same container, run `docker exec -it blink_container bash`. 
 Running other instances (from the second on) of the same container with `docker start` and `docker attach` would not make them independent, with the undesirable effect that every command in one instance would also be applied in the other instances. Using `docker exec`, instead, you can open as many independent containers as you like.
 
 ## Generate the SSL Certificates
 The purpose of this step is to generate the SSL certificates necessary for the communication between the different components of the system. 
-From within the container (remember: inside the `MARTSIA-Demo` sub-directory) create a new directory named `Keys` and move there:
+From within the container (remember: inside the `BLINK` sub-directory) create a new directory named `Keys` and move there:
 ```terminal
-edo@docker-container:/MARTSIA-Demo#:~$ mkdir Keys && cd Keys
+edo@docker-container:/BLINK#:~$ mkdir Keys && cd Keys
 ```
  and run the following command to generate the keys for the **server**:
 ```terminal
-edo@docker-container:/MARTSIA-Demo/Keys#:~$ openssl req -new -newkey rsa:2048 -days 365 -nodes -x509 -keyout server.key -out server.crt
+edo@docker-container:/BLINK/Keys#:~$ openssl req -new -newkey rsa:2048 -days 365 -nodes -x509 -keyout server.key -out server.crt
 ```
 
 Fill in the requested data on the terminal. For example:
@@ -77,11 +77,11 @@ Organizational Unit Name (eg, section) []:Department of Computer Science
 Common Name (e.g. server FQDN or YOUR name) []:DI-Sapienza
 Email Address []:di@uniroma1.it
 ```
-**Save the common name** somewhere (here, `DI-Sapienza`), as it will be requested [later](https://github.com/apwbs/MARTSIA-Demo/wiki/Run-MARTSIA%E2%80%90Demo-locally#set-the-environment)!
+**Save the common name** somewhere (here, `DI-Sapienza`), as it will be requested [later](https://github.com/apwbs/BLINK/wiki/Run-BLINK-locally#set-the-environment)!
 
 Then, run the following command to generate the keys for the **client**:
 ```terminal
-edo@docker-container:/MARTSIA-Demo/Keys#:~$ openssl req -new -newkey rsa:2048 -days 365 -nodes -x509 -keyout client.key -out client.crt
+edo@docker-container:/BLINK/Keys#:~$ openssl req -new -newkey rsa:2048 -days 365 -nodes -x509 -keyout client.key -out client.crt
 ```
 
 and fill in the required data like before. For example:
