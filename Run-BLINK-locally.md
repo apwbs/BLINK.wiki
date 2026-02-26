@@ -54,7 +54,7 @@ INTERNATIONAL_CUSTOMS_PRIVATEKEY="<key9>"
 INTERNATIONAL_CARRIER_ADDRESS="<address10>"
 INTERNATIONAL_CARRIER_PRIVATEKEY="<key10>"
 ```
-Here we have the association between private keys and addresses to the core components of MARTSIA and its actors (please find more information about their functionalities on the [MARTSIA conference paper](https://arxiv.org/abs/2303.17977) and on the [MARTSIA extended paper](https://arxiv.org/abs/2308.03791)).
+Here we have the association between private keys and addresses to the core components of BLINK and its actors (please find more information about their functionalities on the [MARTSIA conference paper](https://arxiv.org/abs/2303.17977), on the [MARTSIA extended paper](https://arxiv.org/abs/2308.03791)), and on the [BLINK journal article](https://doi.org/10.1186/s40854-025-00880-y).
 
 The constants associated with the actors are all in the form `<ACTOR>_ADDRESS` and `<ACTOR>_PRIVATEKEY`.
 
